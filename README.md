@@ -79,6 +79,10 @@ cmake --build build --target bel-server -j8
 - `--spec-verify batched` is fast but not byte-identical to greedy decoding; use `sequential` when exactness matters.
 - 4-bit quantization preserves general capability but loses fine visual detail.
 
+## Companion tool
+
+A small CLI to start/stop/monitor the server: <https://github.com/nmductech/tram-ai>
+
 ## Credits
 
 - [Betelgeuse](https://github.com/Betelgeuse-AI/Betelgeuse) by the Betelgeuse AI team.
