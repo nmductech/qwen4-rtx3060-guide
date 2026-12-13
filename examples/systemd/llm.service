@@ -1,0 +1,15 @@
+[Unit]
+Description=Local LLM server (Betelgeuse, Qwen4-35B-A3B)
+After=graphical-session.target
+
+[Service]
+Type=simple
+# Adjust the path to the cloned guide or your own launcher.
+ExecStart=%h/qwen4-rtx3060-guide/scripts/run-131k.sh
+Restart=on-failure
+RestartSec=10
+StandardOutput=append:%h/.local/state/llm-server.log
+StandardError=append:%h/.local/state/llm-server.log
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Local LLM (Betelgeuse)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "<YOUR_API_KEY>",
+        "timeout": 900000
+      },
+      "models": {
+        "qwen4-131k": {
+          "name": "Qwen4-35B-A3B · 131K",
+          "tool_call": true,
+          "reasoning": true,
+          "attachment": false,
+          "modalities": { "input": ["text"], "output": ["text"] },
+          "limit": { "context": 122880, "output": 8192 }
+        },
+        "qwen4-512k": {
+          "name": "Qwen4-35B-A3B · 512K",
+          "tool_call": true,
+          "reasoning": true,
+          "attachment": false,
+          "modalities": { "input": ["text"], "output": ["text"] },
+          "limit": { "context": 516096, "output": 8192 }
+        }
+      }
+    }
+  },
+  "model": "local/qwen4-131k",
+  "small_model": "local/qwen4-131k",
+  "compaction": { "background": false }
+}
