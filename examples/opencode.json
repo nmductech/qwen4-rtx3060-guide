@@ -10,26 +10,42 @@
         "timeout": 900000
       },
       "models": {
-        "qwen4-131k": {
-          "name": "Qwen4-35B-A3B · 131K",
+        "qwen4-128k": {
+          "name": "Qwen4-35B-A3B · 128K",
           "tool_call": true,
           "reasoning": true,
-          "attachment": false,
-          "modalities": { "input": ["text"], "output": ["text"] },
+          "attachment": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
           "limit": { "context": 122880, "output": 8192 }
         },
-        "qwen4-512k": {
-          "name": "Qwen4-35B-A3B · 512K",
+        "qwen4-32k": {
+          "name": "Qwen4-35B-A3B · 32K",
           "tool_call": true,
           "reasoning": true,
-          "attachment": false,
-          "modalities": { "input": ["text"], "output": ["text"] },
-          "limit": { "context": 516096, "output": 8192 }
+          "attachment": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 32768, "output": 8192 }
+        },
+        "qwen4-64k": {
+          "name": "Qwen4-35B-A3B · 64K",
+          "tool_call": true,
+          "reasoning": true,
+          "attachment": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 65536, "output": 8192 }
+        },
+        "qwen4-abliterated-128k": {
+          "name": "Qwen4-35B-A3B · 128K (abliterated)",
+          "tool_call": true,
+          "reasoning": true,
+          "attachment": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 122880, "output": 8192 }
         }
       }
     }
   },
-  "model": "local/qwen4-131k",
-  "small_model": "local/qwen4-131k",
+  "model": "local/qwen4-128k",
+  "small_model": "local/qwen4-128k",
   "compaction": { "background": false }
 }

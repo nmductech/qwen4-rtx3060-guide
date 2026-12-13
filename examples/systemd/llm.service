@@ -5,11 +5,22 @@ After=graphical-session.target
 [Service]
 Type=simple
 # Adjust the path to the cloned guide or your own launcher.
-ExecStart=%h/qwen4-rtx3060-guide/scripts/run-131k.sh
+ExecStart=%h/qwen4-rtx3060-guide/scripts/run-128k.sh
 Restart=on-failure
 RestartSec=10
 StandardOutput=append:%h/.local/state/llm-server.log
 StandardError=append:%h/.local/state/llm-server.log
+
+# Keep the desktop responsive while the model runs:
+# low CPU priority, a cgroup ceiling so a bad prompt cannot swap the machine out,
+# and a negative OOM score so the desktop, not the server, is killed first if RAM runs out.
+Nice=10
+CPUWeight=60
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+OOMScoreAdjust=-200
+MemoryHigh=24G
+MemoryMax=27G
 
 [Install]
 WantedBy=default.target
